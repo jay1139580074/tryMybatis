@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: tryMybatis
+  datasource:
+    url: jdbc:mysql://localhost:3306/bigdata
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.junjie.trymybatis.model
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true  # Enables second-level cache globally
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # ? Enables SQL logging
+
+logging:
+  level:
+    root: INFO
+    com.junjie.trymybatis.mapper: DEBUG  # ? Your mapper package
